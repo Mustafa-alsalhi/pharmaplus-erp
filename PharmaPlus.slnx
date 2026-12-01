@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PharmaPlus.API/PharmaPlus.API.csproj" />
+    <Project Path="src/PharmaPlus.Application/PharmaPlus.Application.csproj" />
+    <Project Path="src/PharmaPlus.Domain/PharmaPlus.Domain.csproj" />
+    <Project Path="src/PharmaPlus.Infrastructure/PharmaPlus.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/ArchitectureTests/">
+    <Project Path="tests/ArchitectureTests/PharmaPlus.ArchitectureTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/IntegrationTests/">
+    <Project Path="tests/IntegrationTests/PharmaPlus.IntegrationTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/UnitTests/">
+    <Project Path="tests/UnitTests/PharmaPlus.UnitTests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,29 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: pharmaplus-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:-ChangeMe_StrongPass123!}"
+    ports:
+      - "1433:1433"
+    volumes:
+      - pharmaplus_sqldata:/var/opt/mssql
+
+  api:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/Dockerfile.api
+    container_name: pharmaplus-api
+    depends_on:
+      - sqlserver
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Production"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=PharmaPlusDb;User Id=sa;Password=${MSSQL_SA_PASSWORD:-ChangeMe_StrongPass123!};TrustServerCertificate=True;"
+      Jwt__SigningKey: "${JWT_SIGNING_KEY}"
+    ports:
+      - "8080:8080"
+
+volumes:
+  pharmaplus_sqldata:
+

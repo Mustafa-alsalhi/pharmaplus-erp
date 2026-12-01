@@ -1,0 +1,6 @@
+@PharmaPlus.API_HostAddress = http://localhost:5172
+
+GET {{PharmaPlus.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
