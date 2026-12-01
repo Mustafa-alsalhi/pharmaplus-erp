@@ -10,6 +10,7 @@
   <img src="https://img.shields.io/badge/Angular-21-DD0031?style=flat-square&logo=angular" alt="Angular 21" />
   <img src="https://img.shields.io/badge/EF%20Core-10.0-512BD4?style=flat-square" alt="EF Core 10" />
   <img src="https://img.shields.io/badge/SQL%20Server-2022%20%2F%20LocalDB-CC2927?style=flat-square&logo=microsoftsqlserver" alt="SQL Server" />
+  <img src="https://img.shields.io/badge/Docker-Compose%20Ready-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
   <img src="https://img.shields.io/badge/Architecture-Clean%20%2B%20Modular%20Monolith-0D9488?style=flat-square" alt="Clean Architecture" />
   <img src="https://img.shields.io/badge/Localization-Arabic%20(RTL)%20%26%20English%20(LTR)-10B981?style=flat-square" alt="RTL/LTR" />
 </p>
@@ -146,7 +147,18 @@ npm start
 ```
 - Open `http://localhost:4200`
 
-### 3. Demo Credentials (Development Mode)
+### 3. Run with Docker (Cloud / Production Stack)
+PharmaPlus ships with containerization and database automation under `deployment/`:
+- **`deployment/docker/Dockerfile.api`**: Multi-stage `.NET 10` production build (`sdk:10.0` → `aspnet:10.0` runtime) for a minimal, secure API container.
+- **`deployment/docker/docker-compose.yml`**: Orchestrates **SQL Server 2022** (with persistent `pharmaplus_sqldata` volume) alongside **PharmaPlus.API**, wiring connection strings and JWT signing keys via environment variables.
+- **`deployment/scripts/backup-db.ps1` & `restore-db.ps1`**: Automated compressed SQL Server `.bak` backups and single-command disaster recovery.
+
+```bash
+cd deployment/docker
+docker compose up --build
+```
+
+### 4. Demo Credentials (Development Mode)
 | Role | Email | Password |
 |---|---|---|
 | Pharmacy Owner | `owner@alshifa.local` | `PharmaPlus@2026!` |
